@@ -2,15 +2,15 @@ import './App.css';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import React, { useEffect, useState } from 'react';
-import './logo.png';
+
 function App() {
   const [field, setField] = useState('');
-  const [mode, setMode] = useState("latest"); // latest or everything
+  const [mode, setMode] = useState("latest");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [news, setNews] = useState([]);
 
-   const apiKey = process.env.REACT_APP_API_KEY;
+  const apiKey = process.env.REACT_APP_API_KEY;
   const baseUrl = process.env.REACT_APP_BASE_URL;
 
   const search = async () => {
@@ -19,13 +19,23 @@ function App() {
 
     let url = "";
 
+    // ❗ check env first
+    if (!apiKey || !baseUrl) {
+      setError("API key missing! Check your .env.local file");
+      setLoading(false);
+      return;
+    }
+
+    // ✅ correct logic
     if (mode === "latest") {
       url = `${baseUrl}/top-headlines?country=us&pageSize=6&apiKey=${apiKey}`;
+    } else {
       if (field.trim() === "") {
         setLoading(false);
         return;
       }
-      url = `https://newsapi.org/v2/everything?q=${field}&sortBy=publishedAt&pageSize=6&apiKey=${apiKey}`;
+
+      url = `${baseUrl}/everything?q=${field}&sortBy=publishedAt&pageSize=6&apiKey=${apiKey}`;
     }
 
     try {
@@ -35,15 +45,7 @@ function App() {
         throw new Error("Failed to fetch news " + response.status);
       }
 
-      //
-      const text = await response.text();
-let data;
-try {
-  data = JSON.parse(text);
-} catch {
-  throw new Error("Invalid API response. Check your API key.");
-}
-//const data = await response.json(); // ✅ FIXED
+      const data = await response.json();
       setNews(data.articles || []);
     } catch (err) {
       setError(err.message);
@@ -53,7 +55,7 @@ try {
     }
   };
 
-  // Auto fetch latest news
+  // auto fetch latest
   useEffect(() => {
     if (mode === "latest") {
       search();
@@ -65,20 +67,18 @@ try {
       <Navbar />
 
       <div className="box">
-        <div className="gg">News App : Connect you with world.</div>
+        <h1 className="gg">News App</h1>
+        <p className="subtitle">Connect you with the world</p>
 
         {/* Buttons */}
-        <div style={{ marginTop: "15px"  }}>
+        <div style={{ marginTop: "15px" }}>
           <button onClick={() => setMode("latest")}>Latest</button>
-          <button
-            onClick={() => setMode("everything")}
-            style={{ marginLeft: "10px" }}
-          >
+          <button onClick={() => setMode("everything")} style={{ marginLeft: "10px" }}>
             Search
           </button>
         </div>
 
-        {/* Search Box */}
+        {/* Search */}
         {mode === "everything" && (
           <div style={{ marginTop: "15px" }}>
             <input
@@ -99,8 +99,8 @@ try {
         {/* Error */}
         {error && <p style={{ color: 'red' }}>{error}</p>}
 
-        {/* News List */}
-        {news && news.length > 0 && (
+        {/* News */}
+        {!loading && news.length > 0 && (
           <div className="news-card">
             {news.map((item, index) => (
               <div key={index} className="news-item">
@@ -110,9 +110,13 @@ try {
                 />
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a className='read' href={item.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="read"
+                >
                   Read more
-                  
                 </a>
               </div>
             ))}
@@ -120,10 +124,11 @@ try {
         )}
 
         {/* No News */}
-        {!loading && news.length === 0 && (
+        {!loading && news.length === 0 && mode === "everything" && (
           <p className="gg">No news found.</p>
         )}
       </div>
+
       <Footer />
     </div>
   );

@@ -38,3 +38,25 @@ try {
 } catch {
   throw new Error("Invalid API response. Check your API key.");
 }
+
+
+# Go to project folder
+cd "C:\Users\Prem Bahadur Khatri\web Dev\react-day6project"
+
+# Initialize git
+git init
+
+# Add all files
+git add .
+
+# First commit
+git commit -m "Initial commit"
+
+# Rename branch to 'web-dev' (or main if you want)
+git branch -M web-dev
+
+# Add new remote
+git remote add origin https://github.com/PrembahadurKhatri/news-app-react.git
+
+# Push to GitHub
+git push -u origin web-dev
