@@ -1,0 +1,40 @@
+1️⃣ .env usage issue
+
+Right now, you hardcoded URLs in search():
+
+url = `https://newsapi.org/v2/top-headlines?...&apiKey=${apiKey}`;
+
+✅ Instead, use your .env REACT_APP_BASE_URL:
+
+url = `${baseUrl}/top-headlines?category=general&language=en&pageSize=10&apiKey=${apiKey}`;
+
+Similarly for everything.
+This ensures your app uses environment variables.
+
+2️⃣ Logo import
+import './logo.png';
+
+❌ This does nothing.
+
+If you want to show a logo, import it as a variable:
+
+import logo from './logo.png';
+
+<Navbar logo={logo} />
+
+And in Navbar.jsx:
+
+<img src={logo} alt="Logo" />
+3️⃣ Error handling
+
+Sometimes NewsAPI returns HTML (like “401 Unauthorized”) → your response.json() will crash:
+
+✅ Safe way:
+
+const text = await response.text();
+let data;
+try {
+  data = JSON.parse(text);
+} catch {
+  throw new Error("Invalid API response. Check your API key.");
+}

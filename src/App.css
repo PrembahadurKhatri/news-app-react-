@@ -1,38 +1,173 @@
-.App {
+/* Reset body */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+background-image: url('https://i0.pickpik.com/photos/83/704/976/news-newspaper-computer-read-974472e63f79fa8154c8b72aa9747098.jpg');
+ background-size: cover;        /* Scale image to cover full screen */
+  background-position: center;   /* Center the image */
+background-attachment: fixed;   /* Keep background fixed on scroll */
+  height: 100vh;   
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar/Header */
+.header{
+  background: linear-gradient(35deg, yellow, greenyellow);
+  color: blue;
+  padding: 25px;
+  font-size: 30px;
+  font-weight: bold;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Container for app content */
+.box {
+  max-width: 1250px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  opacity: 0.9;
+
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Input + Button */
+input {
+  padding: 10px;
+  width: 60%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-right: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  margin-top: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #007bff;
   color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background-color: #0056b3;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Loading Spinner */
+.spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 20px auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* News List as cards */
+.news-card {
+  background-color: white;
+  max-width: auto;
+  margin: 50px auto;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+
+}
+
+.news-card:hover {
+  transform: scale(1.01);
+}
+
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.news-card .content {
+  padding: 15px;
+  text-align: left;
+}
+
+.news-card .content h4 {
+  margin: 0 0 10px 0;
+  color: #007bff;
+}
+
+.news-card .content p {
+  margin: 0 0 10px 0;
+  color: #555;
+}
+
+.news-card .content a {
+  color: #007bff;
+  font-weight: bold;
+  
+  
+}
+
+/* Error / No news text */
+p {
+  color: #555;
+}
+
+/* Responsive for mobile */
+@media (max-width: 700px) {
+  input {
+    width: 80%;
+    margin-bottom: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  button {
+    width: 80%;
   }
+}
+.gg{
+  background-color: #f0f0f0;
+  color: #555;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: large;
+  font-weight: bolder;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.footer{
+  text-align: center;
+  color: black;
+}
+.read{
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  margin-bottom: 10px;
+}
+.read:hover{
+  background-color: #0056b3;
 }
